@@ -30,13 +30,16 @@
     --bg-2:#14160f;
     --panel:#1a1c15;
     --line:#2e3226;
-    --olive:#5c6641;
-    --olive-light:#8a956a;
-    --copper:#c27a3a;
-    --copper-light:#e0995a;
-    --text:#cfcbbd;
+    --olive:#6f7356;
+    --olive-light:#9a9d7c;
+    --copper:#a9ac86;
+    --copper-light:#c3c5a2;
+    --text:#d2d2cc;
     --muted:#86847a;
     --danger:#b8402e;
+    --olive-logo:#a9ac86;
+    --brass:#c9a14a;
+    --brass-light:#ddb968;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -70,16 +73,17 @@
     backdrop-filter:blur(4px);
   }
   nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-family:"Black Ops One",cursive;font-size:22px;letter-spacing:.06em;color:var(--text)}
-  .logo span{color:var(--copper)}
+  .logo{font-family:"Black Ops One",cursive;font-size:22px;letter-spacing:.06em;color:#e2e2e2;display:inline-flex;align-items:center;gap:10px}
+  .logo span{color:var(--olive-logo)}
+  .logo::before{content:"";width:10px;height:10px;border-top:3px solid var(--olive-logo);border-left:3px solid var(--olive-logo)}
   .nav-links{display:flex;gap:28px;font-family:"Share Tech Mono",monospace;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
   .nav-links a{color:var(--muted);transition:color .2s}
-  .nav-links a:hover{color:var(--copper-light)}
+  .nav-links a:hover{color:var(--brass-light)}
   .nav-right{display:flex;align-items:center;gap:28px}
   .lang{display:flex;border:1px solid var(--line);font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.12em}
   .lang button{background:none;border:none;color:var(--muted);padding:6px 10px;cursor:pointer;font:inherit;letter-spacing:inherit}
-  .lang button.active{background:var(--copper);color:#140d06}
-  .lang button:not(.active):hover{color:var(--copper-light)}
+  .lang button.active{background:var(--copper);color:#15170f}
+  .lang button:not(.active):hover{color:var(--brass-light)}
 
   /* ---------- BOUTONS ---------- */
   .btn{
@@ -90,10 +94,10 @@
     clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
     cursor:pointer;transition:all .2s;
   }
-  .btn-primary{background:var(--copper);color:#140d06}
-  .btn-primary:hover{background:var(--copper-light);transform:translateY(-2px)}
-  .btn-ghost{background:rgba(194,122,58,.06);color:var(--copper-light)}
-  .btn-ghost:hover{background:rgba(194,122,58,.18)}
+  .btn-primary{background:linear-gradient(90deg,#8f9270,#b9bc96);color:#15170f;border-color:#b9bc96}
+  .btn-primary:hover{background:linear-gradient(90deg,#a3a682,#cfd1ae);transform:translateY(-2px)}
+  .btn-ghost{background:rgba(169,172,134,.06);color:var(--copper-light)}
+  .btn-ghost:hover{background:rgba(169,172,134,.18)}
   .btn svg{width:20px;height:20px;fill:currentColor}
 
   /* ---------- HERO ---------- */
@@ -101,7 +105,7 @@
     position:relative;min-height:100vh;display:flex;align-items:center;
     padding:120px 0 80px;overflow:hidden;
     background:
-      radial-gradient(ellipse at 70% 40%,rgba(194,122,58,.16),transparent 55%),
+      radial-gradient(ellipse at 70% 40%,rgba(169,172,134,.16),transparent 55%),
       radial-gradient(ellipse at 20% 80%,rgba(92,102,65,.18),transparent 50%),
       url("images/hero.jpg") center/cover no-repeat,
       var(--bg);
@@ -121,10 +125,12 @@
   }
   .tag .dot{width:8px;height:8px;background:var(--danger);border-radius:50%;animation:blink 1.4s infinite}
   @keyframes blink{50%{opacity:.2}}
+  .hero-logo{display:block;width:min(680px,100%);height:auto;margin-left:-14px;filter:drop-shadow(0 6px 28px rgba(0,0,0,.85))}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .hero h1{
     font-family:"Black Ops One",cursive;font-weight:400;
     font-size:clamp(52px,9vw,128px);line-height:.92;letter-spacing:.02em;
-    color:#e4dfcf;text-shadow:0 4px 30px rgba(0,0,0,.8);
+    color:#e2e2e2;text-shadow:0 4px 30px rgba(0,0,0,.8);
   }
   .hero h1 em{font-style:normal;color:var(--copper);display:block}
   .hero .subtitle{
@@ -143,7 +149,7 @@
   /* ---------- BANDE "HAZARD" ---------- */
   .hazard{
     height:14px;
-    background:repeating-linear-gradient(-45deg,var(--copper) 0 18px,#15110b 18px 36px);
+    background:repeating-linear-gradient(-45deg,var(--copper) 0 18px,#12130e 18px 36px);
     opacity:.75;
   }
   .ticker{
@@ -153,18 +159,18 @@
   }
   .ticker-inner{display:inline-block;animation:ticker 40s linear infinite}
   .ticker span{margin:0 34px}
-  .ticker span b{color:var(--copper);font-weight:400}
+  .ticker span b{color:var(--brass);font-weight:400}
   @keyframes ticker{to{transform:translateX(-50%)}}
 
   /* ---------- SECTIONS ---------- */
   section{padding:110px 0;position:relative}
   .section-head{margin-bottom:56px}
-  .section-head .label{font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.3em;color:var(--copper);text-transform:uppercase}
+  .section-head .label{font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.3em;color:var(--brass);text-transform:uppercase}
   .section-head h2{
     font-family:"Black Ops One",cursive;font-weight:400;font-size:clamp(34px,5vw,58px);
-    color:#e4dfcf;line-height:1;margin-top:10px;
+    color:#e2e2e2;line-height:1;margin-top:10px;
   }
-  .section-head .bar{width:80px;height:3px;background:var(--copper);margin-top:20px}
+  .section-head .bar{width:80px;height:3px;background:var(--brass);margin-top:20px}
 
   /* Cadre "tactique" avec coins */
   .frame{position:relative;border:1px solid var(--line);background:var(--panel)}
@@ -196,11 +202,102 @@
   /* ---------- CARACTÉRISTIQUES ---------- */
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
   .feature{padding:34px 28px 30px;transition:transform .25s,border-color .25s}
-  .feature:hover{transform:translateY(-4px);border-color:var(--olive)}
-  .feature .num{font-family:"Share Tech Mono",monospace;color:var(--olive-light);font-size:13px;letter-spacing:.25em}
-  .feature h3{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:#e4dfcf;margin:12px 0 10px}
+  .feature:hover{transform:translateY(-4px);border-color:rgba(201,161,74,.45)}
+  .feature .num{font-family:"Share Tech Mono",monospace;color:var(--brass);font-size:13px;letter-spacing:.25em}
+  .feature h3{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:#e2e2e2;margin:12px 0 10px}
   .feature p{color:var(--muted);font-size:17px}
-  .feature .icon{width:46px;height:46px;stroke:var(--copper);fill:none;stroke-width:1.6;margin-bottom:18px}
+  .feature .icon{width:46px;height:46px;stroke:var(--brass);fill:none;stroke-width:1.6;margin-bottom:18px}
+
+
+  /* ---------- PERSONNAGES (terminal) ---------- */
+  #personnages{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
+  .term{
+    --ph:#b9bc96; --ph-dim:#6f7356; --ph-faint:rgba(169,172,134,.12);
+    position:relative;background:#090a07;border:1px solid #2b2d22;
+    box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 120px rgba(0,0,0,.9),inset 0 0 0 1px rgba(169,172,134,.06);
+    font-family:"Share Tech Mono",monospace;color:var(--ph);overflow:hidden;
+  }
+  .term::before{ /* lignes de balayage */
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);
+  }
+  .term::after{ /* reflet + vignette d'écran */
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:7;
+    background:radial-gradient(ellipse at 50% 40%,rgba(169,172,134,.05),transparent 60%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%);
+    animation:flicker 6s infinite;
+  }
+  @keyframes flicker{0%,100%{opacity:1}48%{opacity:1}50%{opacity:.85}52%{opacity:1}}
+  .glow{text-shadow:0 0 8px rgba(169,172,134,.45)}
+  .t-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #22241b;font-size:12px;letter-spacing:.18em;color:var(--ph-dim);background:#0c0d0a}
+  .t-bar .live{color:var(--ph)}
+  .t-bar .live::before{content:"●";color:#b8402e;margin-right:8px;animation:blink 1.4s infinite}
+  .t-body{display:grid;grid-template-columns:260px 1fr;min-height:560px}
+  .t-list{border-right:1px solid #22241b;padding:16px 0;background:rgba(169,172,134,.015)}
+  .t-list .t-head{font-size:11px;letter-spacing:.22em;color:var(--ph-dim);padding:0 18px 12px}
+  .t-item{
+    display:grid;grid-template-columns:34px 1fr;align-items:center;width:100%;text-align:left;cursor:pointer;
+    background:none;border:none;color:var(--ph-dim);font:inherit;font-size:14px;letter-spacing:.08em;
+    padding:11px 18px;position:relative;transition:color .15s,background .15s;
+  }
+  .t-item small{grid-column:2;font-size:10px;letter-spacing:.2em;opacity:.7;margin-top:2px}
+  .t-item:hover{color:var(--ph);background:var(--ph-faint)}
+  .t-item.active{background:var(--ph);color:#0d0e0a;text-shadow:none}
+  .t-item.active::after{content:"◀";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:10px}
+  .t-item:focus-visible{outline:1px dashed var(--ph);outline-offset:-3px}
+  .t-main{position:relative;padding:26px 30px 22px;display:flex;flex-direction:column}
+  .t-profile{display:grid;grid-template-columns:250px 1fr;gap:30px;flex:1}
+  .t-photo{position:relative;align-self:start;border:1px solid #33362a;padding:6px;background:#0d0e0a}
+  .t-photo .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#11120d}
+  .t-photo img{width:100%;height:100%;object-fit:cover;display:block;
+    filter:grayscale(1) sepia(.6) hue-rotate(28deg) saturate(.9) brightness(.85) contrast(1.2)}
+  .t-photo .ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);pointer-events:none}
+  .t-photo .scan{position:absolute;left:0;right:0;height:3px;background:var(--ph);box-shadow:0 0 14px 4px rgba(169,172,134,.6);top:0;opacity:0;z-index:2}
+  .t-photo .sil{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .t-photo .sil svg{width:78%;fill:#23251b}
+  .t-photo .corner{position:absolute;width:14px;height:14px;border:2px solid var(--ph)}
+  .t-photo .c1{top:-2px;left:-2px;border-right:none;border-bottom:none}
+  .t-photo .c2{bottom:-2px;right:-2px;border-left:none;border-top:none}
+  .t-photo .cap{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.18em;color:var(--ph-dim);padding:8px 2px 2px}
+  /* animation de décryptage */
+  .t-main.decrypt .ph img,.t-main.decrypt .ph .sil{animation:reveal 1s steps(14) forwards}
+  .t-main.decrypt .scan{animation:scan 1s linear forwards}
+  @keyframes reveal{from{clip-path:inset(0 0 100% 0);filter:grayscale(1) sepia(.6) hue-rotate(28deg) saturate(.9) brightness(.8) contrast(1.2) blur(6px)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes scan{0%{top:0;opacity:1}95%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+  .t-code{font-size:12px;letter-spacing:.22em;color:var(--ph-dim)}
+  .t-name{font-family:"Black Ops One",cursive;font-size:clamp(30px,3.6vw,46px);line-height:1;margin:10px 0 6px;color:var(--ph);letter-spacing:.03em}
+  .t-alias{font-size:13px;letter-spacing:.14em;color:var(--ph-dim)}
+  .t-status{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.2em;border:1px solid #b8402e;color:#d0523d;padding:3px 10px}
+  .t-fields{margin:20px 0 18px;font-size:14px;letter-spacing:.06em}
+  .t-fields div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:7px 0;border-bottom:1px dotted #2a2c22}
+  .t-fields dt{color:var(--ph-dim);text-transform:uppercase;letter-spacing:.16em;font-size:12px;padding-top:2px}
+  .t-fields dd{color:#d9dbc4}
+  .t-quote{font-family:"Rajdhani",sans-serif;font-style:italic;font-size:19px;color:#d9dbc4;border-left:2px solid var(--ph);padding-left:14px;margin-bottom:14px}
+  .t-bio{font-family:"Rajdhani",sans-serif;font-size:18px;line-height:1.6;color:#b9bba5;min-height:5em}
+  .t-bio .redact{background:var(--ph-dim);color:transparent;padding:0 4px;user-select:none}
+  .t-cursor::after{content:"▌";animation:blink 1s steps(1) infinite;margin-left:2px}
+  .t-cmd{margin-top:18px;padding-top:12px;border-top:1px solid #22241b;font-size:13px;letter-spacing:.1em;color:var(--ph-dim)}
+  .t-cmd b{color:var(--ph);font-weight:400}
+  .t-progress{height:2px;background:#22241b;margin-top:8px;overflow:hidden}
+  .t-progress i{display:block;height:100%;width:0;background:var(--ph);box-shadow:0 0 8px rgba(169,172,134,.7)}
+  .t-pct{color:var(--ph);margin-left:8px}
+  .t-ovl{position:absolute;left:0;right:0;bottom:12px;z-index:3;text-align:center;font-size:13px;letter-spacing:.2em;color:var(--ph);text-shadow:0 0 8px rgba(169,172,134,.6);opacity:0;transition:opacity .3s}
+  .t-ovl b{display:block;font-family:"Black Ops One",cursive;font-weight:400;font-size:34px;letter-spacing:.04em;margin-top:2px}
+  .t-main.decrypt .t-ovl.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){
+    .t-main.decrypt .ph img,.t-main.decrypt .ph .sil,.t-main.decrypt .scan,.term::after{animation:none}
+  }
+  @media (max-width:900px){
+    .t-body{grid-template-columns:1fr}
+    .t-list{display:flex;overflow-x:auto;border-right:none;border-bottom:1px solid #22241b;padding:0}
+    .t-list .t-head{display:none}
+    .t-item{grid-template-columns:auto;white-space:nowrap;padding:12px 16px;font-size:13px}
+    .t-item span:first-child,.t-item small{display:none}
+    .t-item.active::after{display:none}
+    .t-profile{grid-template-columns:1fr}
+    .t-photo{max-width:240px}
+    .t-main{padding:20px 18px}
+    .t-fields div{grid-template-columns:110px 1fr}
+  }
 
   /* ---------- CAPTURES ---------- */
   #captures{background:var(--bg-2)}
@@ -222,7 +319,7 @@
   .lightbox.open{display:flex}
   .lightbox img{max-width:100%;max-height:88vh;border:1px solid var(--line)}
   .lb-btn{position:absolute;background:none;border:1px solid var(--line);color:var(--text);font-family:"Share Tech Mono",monospace;font-size:22px;width:52px;height:52px;cursor:pointer}
-  .lb-btn:hover{border-color:var(--copper);color:var(--copper)}
+  .lb-btn:hover{border-color:var(--brass);color:var(--brass)}
   .lb-close{top:22px;right:22px}
   .lb-prev{left:22px;top:50%;transform:translateY(-50%)}
   .lb-next{right:22px;top:50%;transform:translateY(-50%)}
@@ -231,10 +328,10 @@
   .cta{
     text-align:center;padding:120px 0;
     background:
-      radial-gradient(ellipse at center,rgba(194,122,58,.14),transparent 60%),
+      radial-gradient(ellipse at center,rgba(169,172,134,.14),transparent 60%),
       var(--bg);
   }
-  .cta h2{font-family:"Black Ops One",cursive;font-weight:400;font-size:clamp(34px,5.5vw,64px);color:#e4dfcf;line-height:1.05}
+  .cta h2{font-family:"Black Ops One",cursive;font-weight:400;font-size:clamp(34px,5.5vw,64px);color:#e2e2e2;line-height:1.05}
   .cta p{color:var(--muted);font-size:20px;margin:18px auto 40px;max-width:560px}
 
   /* ---------- PIED DE PAGE ---------- */
@@ -268,6 +365,7 @@
       <div class="nav-links">
         <a href="#trailer" data-i18n="nav_trailer">Trailer</a>
         <a href="#jeu" data-i18n="nav_game">Le jeu</a>
+        <a href="#personnages" data-i18n="nav_chars">Personnages</a>
         <a href="#captures" data-i18n="nav_shots">Captures</a>
         <a href="#steam" class="steam-link">Steam</a>
       </div>
@@ -283,7 +381,18 @@
 <header class="hero">
   <div class="container">
     <div class="tag"><span class="dot"></span><span data-i18n="tag">Early Access — Bientôt sur Steam</span></div>
-    <h1>PROJECT<em>ARSENAL</em></h1>
+    <h1><span class="sr-only">Project Arsenal</span>
+<svg class="hero-logo" viewBox="0 0 1030 377" role="img" aria-label="Project Arsenal">
+<defs>
+<linearGradient id="lg-olive" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f7356"/><stop offset="1" stop-color="#b9bc96"/></linearGradient>
+<linearGradient id="lg-brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b7e5e"/><stop offset=".55" stop-color="#a9ac86"/><stop offset="1" stop-color="#c3c5a2"/></linearGradient>
+</defs>
+<path d="M20,90 L20,20 L90,20 L90,34 L34,34 L34,90 Z" fill="url(#lg-olive)"/><path d="M1010.0000000000002,286.9091218338472 L1010.0000000000002,356.9091218338472 L940.0000000000002,356.9091218338472 L940.0000000000002,342.9091218338472 L996.0000000000002,342.9091218338472 L996.0000000000002,286.9091218338472 Z" fill="url(#lg-olive)"/>
+<path d="M92.2588510679801 133.10957768458013V116.0840729542573H112.80466692675316V86.96149907344193H92.2588510679801V70.0H124.00565688091291L140.96715595435484 86.96149907344193V116.0840729542573L124.00565688091291 133.10957768458013ZM60.0 154.93550668097143V70.0H87.7784550863162V154.93550668097143ZM187.52999122208135 129.46125524236808V113.01180142397348H208.77986930654444V86.96149907344193H187.52999122208135V70.0H219.85284794694238L236.8783526772652 86.96149907344193V112.43575051204526L223.69318735979715 125.62091582951332L239.7586072369063 154.93550668097143H209.5479371891154L197.51487369550378 129.46125524236808ZM154.75909489905396 154.93550668097143V70.0H183.04959524041746V154.93550668097143ZM292.6580025358432 154.93550668097143V137.65397932312493H303.4749585487175V87.21752170096558H292.6580025358432V70.0H314.61194284599634L331.765458890081 86.96149907344193V137.9740076075295L314.61194284599634 154.93550668097143ZM266.41568321466895 154.93550668097143 249.19816151370335 137.9740076075295V86.96149907344193L266.41568321466895 70.0H288.1776065541793V87.21752170096558H277.5526675119478V137.65397932312493H288.1776065541793V154.93550668097143ZM391.32144250463284 154.93550668097143V88.49763483858383H352.27799180727595V70.0H419.61194284599634V137.9740076075295L402.6504437725544 154.93550668097143ZM358.9985857797718 154.93550668097143 341.973081049449 137.9740076075295V119.34836145518386H371.351677557788V137.9740076075295H386.8410465229689V154.93550668097143ZM435.0680288695992 154.93550668097143V70.0H463.3585292109627V103.6669755193602H490.43292207158885V120.05242368087389H463.3585292109627V154.93550668097143ZM485.44048083487763 94.57817224227057V86.44945381839462H467.83892519262656V70.0H512.0668340973374V94.57817224227057ZM467.83892519262656 154.93550668097143V137.9740076075295H483.7763337559739V129.46125524236808H512.0668340973374V154.93550668097143ZM542.6922608017167 154.93550668097143 525.6667560713938 137.9740076075295V86.96149907344193L542.6922608017167 70.0H553.9572564127573V154.93550668097143ZM577.2553155174096 104.05100946064567V86.96149907344193H558.4376523944212V70.0H588.5843167853311L605.545815858773 86.96149907344193V104.05100946064567ZM558.4376523944212 154.93550668097143V137.9740076075295H577.2553155174096V125.5569101726324H605.545815858773V137.9740076075295L588.5843167853311 154.93550668097143ZM616.2654832731885 88.49763483858383V70.0H690.0000000000001V88.49763483858383ZM638.4114405539843 154.93550668097143V92.91402516336683H667.8540427192042V154.93550668097143Z" fill="#e2e2e2"/>
+<path d="M150.45417609888958 296.9091218338472 145.56003710223467 284.2367976460801H107.63045987815924L115.67083108694942 261.2518234296473H136.6457125011847L105.6203670759617 180.9355066809714H143.2877582823592L189.51989273290275 296.9091218338472ZM60.0 296.9091218338472 101.42539079311464 186.17922703453024 118.55487728140677 232.23657080662184 97.31780984949357 296.9091218338472ZM247.7839183253655 262.1257768219071V239.66517464083014H276.79917094839095V204.0952715758562H247.7839183253655V180.9355066809714H291.9185646344855L315.16572486859627 204.0952715758562V238.87861658779633L297.16228498804435 256.88205646834825L319.0985151337654 296.9091218338472H277.8479150191027L261.4175912446184 262.1257768219071ZM203.0375046416636 296.9091218338472V180.9355066809714H241.66624457954688V296.9091218338472ZM407.0769560630614 296.9091218338472V253.47363823853505H356.9120313473487L333.66487111323795 230.22647800442428V204.0952715758562L356.9120313473487 180.9355066809714H370.02133223124576V222.09871145640813H423.3324891590937L445.79309134017063 245.34587169051886V273.7493569389625L422.6333264452859 296.9091218338472ZM407.0769560630614 213.44657287303608V201.8229927559807H376.13900597706436V180.9355066809714H422.5459311060599L442.6468591280354 201.12383004217287V213.44657287303608ZM353.1540317606316 296.9091218338472 333.66487111323795 273.7493569389625V262.1257768219071H372.2936110511213V275.93424041961197H400.95928231724275V296.9091218338472ZM467.00149310081775 296.9091218338472V180.9355066809714H505.630233038701V226.90545511383704H542.5984615312907V249.278661955688H505.630233038701V296.9091218338472ZM535.7816250716643 214.49531694374784V203.39610886204832H511.74790678451967V180.9355066809714H572.138086189672V214.49531694374784ZM511.74790678451967 296.9091218338472V273.7493569389625H533.5093462517888V262.1257768219071H572.138086189672V296.9091218338472ZM663.4375500095554 296.9091218338472 593.1716972718672 180.9355066809714H633.9853206903999L704.513359445766 296.9091218338472ZM704.513359445766 285.8973090913737 670.8661538437636 230.48866402210223V180.9355066809714H704.513359445766ZM593.1716972718672 296.9091218338472V191.94731942344492L626.8189028738695 247.09377847503848V296.9091218338472ZM808.4851474534164 296.9091218338472 803.5910084567615 284.2367976460801H765.6614312326861L773.7018024414763 261.2518234296473H794.6766838557116L763.6513384304886 180.9355066809714H801.3187296368861L847.5508640874297 296.9091218338472ZM718.0309713545269 296.9091218338472 759.4563621476416 186.17922703453024 776.5858486359336 232.23657080662184 755.3487812040205 296.9091218338472ZM861.0684759961905 296.9091218338472V180.9355066809714H899.6972159340738V296.9091218338472ZM905.8148896798924 296.9091218338472V273.7493569389625H924.9544689703821V259.06693994899774H960.0000000000002V296.9091218338472Z" fill="#e2e2e2"/>
+<path d="M703.6,149.0 L703.6,114.2 C703.6,94.3 713.1,73.5 716.3,70.0 C719.5,73.5 729.1,94.3 729.1,114.2 L729.1,149.0 Z" fill="url(#lg-brass)"/><line x1="703.6" y1="115.9" x2="729.1" y2="115.9" stroke="#5d5f45" stroke-width="2.0" opacity=".55"/><rect x="702.3" y="151.5" width="28.0" height="3.4" rx="2" fill="url(#lg-brass)"/><rect x="719.4" y="109.7" width="3.6" height="35.7" fill="#fff" opacity=".18"/><path d="M738.8,149.0 L738.8,114.2 C738.8,94.3 748.3,73.5 751.5,70.0 C754.7,73.5 764.2,94.3 764.2,114.2 L764.2,149.0 Z" fill="url(#lg-brass)"/><line x1="738.8" y1="115.9" x2="764.2" y2="115.9" stroke="#5d5f45" stroke-width="2.0" opacity=".55"/><rect x="737.5" y="151.5" width="28.0" height="3.4" rx="2" fill="url(#lg-brass)"/><rect x="754.6" y="109.7" width="3.6" height="35.7" fill="#fff" opacity=".18"/><path d="M773.9,149.0 L773.9,114.2 C773.9,94.3 783.5,73.5 786.7,70.0 C789.8,73.5 799.4,94.3 799.4,114.2 L799.4,149.0 Z" fill="url(#lg-brass)"/><line x1="773.9" y1="115.9" x2="799.4" y2="115.9" stroke="#5d5f45" stroke-width="2.0" opacity=".55"/><rect x="772.6" y="151.5" width="28.0" height="3.4" rx="2" fill="url(#lg-brass)"/><rect x="789.7" y="109.7" width="3.6" height="35.7" fill="#fff" opacity=".18"/>
+</svg>
+</h1>
     <div class="subtitle" data-i18n="subtitle">Simulateur d'armurier clandestin</div>
     <p class="pitch" data-i18n="pitch">Au fond d'une cave, un atelier de fortune. Des pièces détachées, un établi usé et un Trader qui ne pose jamais de questions. À toi d'assembler l'arsenal.</p>
     <div class="hero-actions">
@@ -357,11 +466,29 @@
   </div>
 </section>
 
+<!-- PERSONNAGES -->
+<section id="personnages">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="label"><span data-i18n="dossier">// Dossier</span> 03</div>
+      <h2 data-i18n="h_chars">Personnages</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="term reveal" id="term">
+      <div class="t-bar"><span class="glow">ARSENAL//NET — <span data-i18n="t_db">BASE DE DONNÉES SUJETS</span></span><span class="live" data-i18n="t_live">CONNEXION CHIFFRÉE</span></div>
+      <div class="t-body">
+        <div class="t-list" id="t-list" role="tablist"></div>
+        <div class="t-main" id="t-main" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CAPTURES -->
 <section id="captures">
   <div class="container">
     <div class="section-head reveal">
-      <div class="label"><span data-i18n="dossier">// Dossier</span> 03</div>
+      <div class="label"><span data-i18n="dossier">// Dossier</span> 04</div>
       <h2 data-i18n="h_shots">Captures</h2>
       <div class="bar"></div>
     </div>
@@ -458,11 +585,167 @@
   });
 
 
+
+  /* =========================================================
+     PERSONNAGES — modifie les textes ici (fr et en)
+     Portraits : images/personnages/<id>.jpg  (ex : images/personnages/trader.jpg)
+     Format conseillé : portrait vertical 3:4 (ex : 900 x 1200 px)
+     Dans "bio", [[texte]] = texte caviardé (barre noire)
+     ========================================================= */
+  const CHARS = [
+    { id:"armurier",
+      fr:{ code:"DOSSIER #01", name:"L'Armurier", alias:"SPÉCIALITÉ : ARMURERIE", role:"Toi", stamp:"ACTIF",
+           fields:[["Origine","Franco-américaine"],["Âge","40 – 50 ans"],["Passé","Ancien militaire professionnel — unité de l'armée de Terre experte dans le renseignement et la reconnaissance en profondeur en milieu hostile"],["Rôle","Armurier clandestin"]],
+           bio:"Né aux États-Unis, arrivé en France très jeune, il s'engage dès qu'il en a l'âge. Ancien militaire professionnel, il a servi dans une unité de l'armée de Terre experte dans le renseignement et la reconnaissance en profondeur en milieu hostile. Aujourd'hui, il a troqué le terrain pour un établi au fond d'une cave. Passionné d'armes et de chasse éthique, il connaît chaque pièce par cœur." },
+      en:{ code:"FILE #01", name:"The Gunsmith", alias:"SPECIALTY: GUNSMITHING", role:"You", stamp:"ACTIVE",
+           fields:[["Origin","French-American"],["Age","40 – 50"],["Background","Former professional soldier — Army unit specialized in intelligence and deep reconnaissance in hostile environments"],["Role","Underground gunsmith"]],
+           bio:"Born in the United States and raised in France from an early age, he enlisted the day he was old enough. A former professional soldier, he served in an Army unit specialized in intelligence and deep reconnaissance in hostile environments. Today he has traded the field for a workbench at the bottom of a cellar. A passionate gun enthusiast and ethical hunter, he knows every part by heart." } },
+    { id:"voron",
+      fr:{ code:"DOSSIER #02", name:"Voron Private Force", alias:"SPÉCIALITÉ : OPÉRATIONS MILITAIRES PRIVÉES", role:"Client", stamp:"CLIENT",
+           fields:[["Type","Société militaire privée"],["Activité","Opérations militaires et de sécurité"],["Origine","Europe de l'Est"],["Effectif","Opérateurs de 30 à 50+ ans"]],
+           bio:"Des professionnels venus de l'Est, qui ne parlent qu'affaires. Ils passent commande de pièces d'armes, de pièces mécaniques et de ressources — et attendent une livraison irréprochable. Ce qu'ils font ensuite de ta marchandise ne te regarde pas." },
+      en:{ code:"FILE #02", name:"Voron Private Force", alias:"SPECIALTY: PRIVATE MILITARY OPERATIONS", role:"Client", stamp:"CLIENT",
+           fields:[["Type","Private military company"],["Activity","Military and security operations"],["Origin","Eastern Europe"],["Personnel","Operators aged 30 to 50+"]],
+           bio:"Professionals from the East who only talk business. They order weapon parts, mechanical parts and raw materials — and expect flawless delivery. What they do with your goods afterwards is none of your concern." } },
+    { id:"inconnu",
+      fr:{ code:"DOSSIER #03", name:"L'Inconnu", alias:"SPÉCIALITÉ : MISE EN RELATION", role:"Intermédiaire", stamp:"COURTIER",
+           fields:[["Origine","Inconnue"],["Âge","30+ ans"],["Rôle","Intermédiaire"],["Réputation","Respecté de tous"]],
+           bio:"Personne ne connaît son nom. Tout le monde connaît sa réputation. Impartial, factuel, il met les bonnes personnes en relation — et sans lui, aucun deal ne se fait. Il te confiera parfois des caisses à garder à l'abri. Un conseil : [[ne les ouvre jamais]]." },
+      en:{ code:"FILE #03", name:"The Stranger", alias:"SPECIALTY: DEALMAKING", role:"Middleman", stamp:"BROKER",
+           fields:[["Origin","Unknown"],["Age","30+"],["Role","Middleman"],["Reputation","Respected by all"]],
+           bio:"Nobody knows his name. Everybody knows his reputation. Impartial and matter-of-fact, he connects the right people — and without him, no deal ever happens. Sometimes he will ask you to keep a few crates out of sight. A piece of advice: [[never open them]]." } },
+    { id:"trader",
+      fr:{ code:"DOSSIER #04", name:"Le Trader", alias:"SPÉCIALITÉ : MARCHANDAGE", role:"Fournisseur", stamp:"FOURNISSEUR",
+           fields:[["Origine","Europe de l'Est"],["Âge","40 – 50 ans"],["Vend","Ressources, pièces mécaniques, armes"],["Rôle","Fournisseur principal"]],
+           bio:"Ton fournisseur principal. Ressources, pièces mécaniques, armes : s'il ne l'a pas, il sait qui l'a. C'est aussi lui qui te transmet les contrats. Il ne pose jamais de questions — et tu ferais bien de ne pas en poser non plus." },
+      en:{ code:"FILE #04", name:"The Trader", alias:"SPECIALTY: BARTERING", role:"Supplier", stamp:"SUPPLIER",
+           fields:[["Origin","Eastern Europe"],["Age","40 – 50"],["Sells","Raw materials, mechanical parts, weapons"],["Role","Main supplier"]],
+           bio:"Your main supplier. Raw materials, mechanical parts, weapons: if he doesn't have it, he knows who does. He is also the one who passes contracts your way. He never asks questions — and you'd be wise not to ask any either." } },
+    { id:"hacker",
+      fr:{ code:"DOSSIER #05", name:"Hyuk", alias:"SPÉCIALITÉ : CYBERCRIMINALITÉ", role:"Hacker", stamp:"RECHERCHÉ",
+           fields:[["Origine","Corée du Sud"],["Âge","25 – 30 ans"],["Rôle","Gère le marché noir en ligne"],["Signe distinctif","Chemise blanche, petite cravate, lunettes"]],
+           bio:"Détendu, un peu geek, il ne se prend jamais trop au sérieux… sauf quand il s'agit de business. Derrière son écran, c'est le meilleur. Il gère le marché noir, efface la trace de chaque pièce et de chaque arme, convertit tes gains en argent ou en bitcoin, et déniche des documents [[classifiés]]." },
+      en:{ code:"FILE #05", name:"Hyuk", alias:"SPECIALTY: CYBERCRIME", role:"Hacker", stamp:"WANTED",
+           fields:[["Origin","South Korea"],["Age","25 – 30"],["Role","Runs the online black market"],["Distinctive","White shirt, slim tie, glasses"]],
+           bio:"Laid-back, a bit of a geek, he never takes himself too seriously… except when it comes to business. Behind a screen, nobody comes close. He runs the black market, wipes the trail of every part and every weapon, turns your earnings into cash or bitcoin, and digs up [[classified]] documents." } },
+    { id:"collectionneur",
+      fr:{ code:"DOSSIER #06", name:"Le Collectionneur", alias:"SPÉCIALITÉ : ARMEMENT", role:"Collectionneur", stamp:"EXCENTRIQUE",
+           fields:[["Âge","60+ ans"],["Passion","Pièces rares et inestimables"],["Signe distinctif","Lunettes rondes, cheveux blancs"],["Rôle","T'aide à bâtir ta collection"]],
+           quote:"« Vous avez la moindre idée de ce que vous tenez entre les mains ?! »",
+           bio:"Fanatique, exubérant, un peu déjanté. Capable de t'abandonner en pleine phrase parce qu'il vient d'apercevoir une gravure rarissime sur un vieux pistolet. Il ne vit que pour les pièces d'exception — et il compte bien faire de toi un vrai collectionneur." },
+      en:{ code:"FILE #06", name:"The Collector", alias:"SPECIALTY: WEAPONRY", role:"Collector", stamp:"ECCENTRIC",
+           fields:[["Age","60+"],["Passion","Rare and priceless pieces"],["Distinctive","Round glasses, white hair"],["Role","Helps you build your collection"]],
+           quote:"“Do you have the faintest idea what you're holding in your hands?!”",
+           bio:"Fanatical, flamboyant, slightly unhinged. He'll walk away from you mid-sentence because he just spotted a one-of-a-kind engraving on an old pistol. He lives for exceptional pieces — and he fully intends to turn you into a true collector." } }
+  ];
+  const CH_UI = {
+    fr:{ nophoto:"AUCUNE IMAGE", subjects:"SUJETS", decrypt:"déchiffrement du dossier", done:"accès autorisé", img:"IMG", status:"STATUT" },
+    en:{ nophoto:"NO IMAGE", subjects:"SUBJECTS", decrypt:"decrypting file", done:"access granted", img:"IMG", status:"STATUS" }
+  };
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const SIL = '<svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="20"/><path d="M8 100c2-24 20-36 42-36s40 12 42 36z"/></svg>';
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function L(){ return window.currentLang || "fr"; }
+  let curChar = 0, typeTimer = null;
+
+  function renderChars(){
+    const list = document.getElementById("t-list"); if (!list) return;
+    list.innerHTML = '<div class="t-head">// '+CH_UI[L()].subjects+' ['+CHARS.length+']</div>' +
+      CHARS.map((c,i) => {
+        const t = c[L()];
+        return '<button class="t-item'+(i===curChar?' active':'')+'" role="tab" aria-selected="'+(i===curChar)+'" data-i="'+i+'">'+
+          '<span>'+String(i+1).padStart(2,"0")+'</span><span>'+esc(t.name).toUpperCase()+'</span><small>'+esc(t.stamp)+'</small></button>';
+      }).join("");
+    list.querySelectorAll(".t-item").forEach(b => b.onclick = () => showChar(+b.dataset.i));
+    showChar(curChar, true);
+  }
+
+  function showChar(i, quiet){
+    curChar = i;
+    document.querySelectorAll(".t-item").forEach((b,k) => { b.classList.toggle("active", k===i); b.setAttribute("aria-selected", k===i); });
+    const c = CHARS[i], t = c[L()], ui = CH_UI[L()], main = document.getElementById("t-main");
+    const lst = document.getElementById("t-list"), act = lst && lst.querySelector(".t-item.active");
+    if (act && lst.scrollWidth > lst.clientWidth) lst.scrollLeft = act.offsetLeft - (lst.clientWidth - act.offsetWidth) / 2;
+    const fields = t.fields.map(f => '<div><dt>'+esc(f[0])+'</dt><dd data-type="'+esc(f[1])+'"></dd></div>').join("");
+    main.innerHTML =
+      '<div class="t-profile">'+
+        '<div><div class="t-photo"><span class="corner c1"></span><span class="corner c2"></span>'+
+          '<div class="ph"><img src="images/personnages/'+c.id+'.jpg" alt="'+esc(t.name)+'"><div class="scan"></div><div class="t-ovl">'+ui.decrypt.toUpperCase()+'<b>0%</b></div></div>'+
+          '<div class="cap"><span>'+ui.img+'_'+String(i+1).padStart(3,"0")+'.RAW</span><span>'+esc(t.code)+'</span></div></div></div>'+
+        '<div>'+
+          '<div class="t-code">'+esc(t.code)+' // '+esc(t.role).toUpperCase()+'</div>'+
+          '<div class="t-name glow">'+esc(t.name)+'</div>'+
+          '<div class="t-alias">'+esc(t.alias)+'</div>'+
+          '<div class="t-status">'+ui.status+' : '+esc(t.stamp)+'</div>'+
+          '<dl class="t-fields">'+fields+'</dl>'+
+          (t.quote ? '<div class="t-quote">'+esc(t.quote)+'</div>' : '')+
+          '<p class="t-bio"></p>'+
+        '</div>'+
+      '</div>'+
+      '<div class="t-cmd">&gt; <b>query --subject '+String(i+1).padStart(2,"0")+' --decrypt</b> <span class="t-state">… '+ui.decrypt+'</span><span class="t-pct"></span><div class="t-progress"><i></i></div></div>';
+    const img = main.querySelector(".ph img");
+    img.onerror = () => { const d = document.createElement("div"); d.className = "sil"; d.innerHTML = SIL; img.replaceWith(d); };
+
+    // texte de la bio : segments normaux / caviardés
+    const segs = []; t.bio.split(/(\[\[.+?\]\])/).forEach(p => { if (!p) return; const m = p.match(/^\[\[(.+)\]\]$/); segs.push(m ? {r:true, s:m[1]} : {r:false, s:p}); });
+    const bio = main.querySelector(".t-bio"), dds = [...main.querySelectorAll("dd[data-type]")];
+    clearTimeout(typeTimer);
+    const finish = () => {
+      dds.forEach(d => d.textContent = d.dataset.type);
+      bio.innerHTML = segs.map(g => g.r ? '<span class="redact">'+esc(g.s)+'</span>' : esc(g.s)).join("");
+      main.querySelector(".t-state").textContent = "✓ " + ui.done;
+      main.querySelector(".t-pct").textContent = "100%";
+      main.querySelector(".t-progress i").style.width = "100%";
+    };
+    if (quiet || reduceMotion){ main.classList.remove("decrypt"); finish(); main.querySelector(".t-progress i").style.width = "100%"; return; }
+    main.classList.remove("decrypt"); void main.offsetWidth; main.classList.add("decrypt");
+
+    // pourcentage 0 → 100 % synchronisé avec la barre et le scan du portrait
+    const pctEl = main.querySelector(".t-pct"), bar = main.querySelector(".t-progress i"), ovl = main.querySelector(".t-ovl"), ovlB = ovl.querySelector("b");
+    ovl.classList.add("on");
+    const DUR = 1000, t0 = performance.now(), myMain = main.innerHTML.length + "_" + i;
+    main.dataset.run = myMain;
+    const frame = now => {
+      if (main.dataset.run !== myMain) return;
+      const x = Math.min(1, (now - t0) / DUR), eased = x;
+      const pct = Math.round(eased * 100) + "%";
+      pctEl.textContent = pct; ovlB.textContent = pct; bar.style.width = (eased * 100) + "%";
+      if (x < 1) requestAnimationFrame(frame); else setTimeout(() => ovl.classList.remove("on"), 250);
+    };
+    requestAnimationFrame(frame);
+
+    // effet machine à écrire
+    const jobs = dds.map(d => ({el:d, text:d.dataset.type, red:false}));
+    segs.forEach(g => jobs.push({el:bio, text:g.s, red:g.r, append:true}));
+    let j = 0, k = 0, span = null;
+    bio.classList.add("t-cursor");
+    const tick = () => {
+      if (j >= jobs.length){ bio.classList.remove("t-cursor"); main.querySelector(".t-state").textContent = "✓ " + ui.done; return; }
+      const job = jobs[j];
+      const step = job.el === bio ? 3 : 2;
+      if (job.append){
+        if (k === 0){ span = document.createElement("span"); if (job.red) span.className = "redact"; job.el.appendChild(span); }
+        span.textContent = job.text.slice(0, k += step);
+      } else {
+        job.el.textContent = job.text.slice(0, k += step);
+      }
+      if (k >= job.text.length){ j++; k = 0; }
+      typeTimer = setTimeout(tick, job.el === bio ? 8 : 14);
+    };
+    typeTimer = setTimeout(tick, 650);
+  }
+  document.addEventListener("keydown", e => {
+    const active = document.activeElement;
+    if (!active || !active.classList || !active.classList.contains("t-item")) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight"){ e.preventDefault(); const n=(curChar+1)%CHARS.length; showChar(n); document.querySelectorAll(".t-item")[n].focus(); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft"){ e.preventDefault(); const n=(curChar-1+CHARS.length)%CHARS.length; showChar(n); document.querySelectorAll(".t-item")[n].focus(); }
+  });
+
   /* --- Traductions FR / EN ---
      Pour changer un texte : modifie-le ici, dans les deux langues. */
   const TEXTS = {
     fr: {
-      nav_trailer:"Trailer", nav_game:"Le jeu", nav_shots:"Captures",
+      nav_trailer:"Trailer", nav_game:"Le jeu", nav_chars:"Personnages", nav_shots:"Captures", h_chars:"Personnages", t_db:"BASE DE DONNÉES SUJETS", t_live:"CONNEXION CHIFFRÉE",
       tag:"Early Access — Bientôt sur Steam",
       subtitle:"Simulateur d'armurier clandestin",
       pitch:"Au fond d'une cave, un atelier de fortune. Des pièces détachées, un établi usé et un Trader qui ne pose jamais de questions. À toi d'assembler l'arsenal.",
@@ -478,7 +761,7 @@
       title:"Project Arsenal — Simulateur d'armurier"
     },
     en: {
-      nav_trailer:"Trailer", nav_game:"The game", nav_shots:"Screenshots",
+      nav_trailer:"Trailer", nav_game:"The game", nav_chars:"Characters", nav_shots:"Screenshots", h_chars:"Characters", t_db:"SUBJECT DATABASE", t_live:"ENCRYPTED LINK",
       tag:"Early Access — Coming soon to Steam",
       subtitle:"Underground gunsmith simulator",
       pitch:"Deep in a cellar, a makeshift workshop. Spare parts, a worn-out workbench and a Trader who never asks questions. Your job: build the arsenal.",
@@ -506,6 +789,7 @@
     document.getElementById("ticker").innerHTML = items + items;
     document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     try { localStorage.setItem("lang", lang); } catch(e) {}
+    renderChars();
   }
   document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
   let startLang = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
