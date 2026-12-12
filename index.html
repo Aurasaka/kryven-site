@@ -108,6 +108,7 @@
       radial-gradient(ellipse at 70% 40%,rgba(169,172,134,.16),transparent 55%),
       radial-gradient(ellipse at 20% 80%,rgba(92,102,65,.18),transparent 50%),
       url("images/hero.jpg") center/cover no-repeat,
+      url("images/hero.png") center/cover no-repeat,
       var(--bg);
   }
   .hero::after{ /* vignette + fondu vers le bas */
@@ -560,6 +561,7 @@
       div.onclick = () => openLb(loaded.findIndex(x => x.i === i));
     };
     img.onerror = () => {
+      if (img.src.endsWith(".jpg")) { img.src = "images/screenshot" + i + ".png"; return; }
       div.classList.add("empty");
       div.innerHTML = '<div class="ph"><span data-i18n="cap">CAPTURE</span> ' + n + '<br><span data-i18n="classified">— CLASSIFIÉ —</span></div>';
       if (window.currentLang) div.querySelectorAll("[data-i18n]").forEach(el => el.textContent = TEXTS[currentLang][el.dataset.i18n]);
@@ -670,7 +672,7 @@
     main.innerHTML =
       '<div class="t-profile">'+
         '<div><div class="t-photo"><span class="corner c1"></span><span class="corner c2"></span>'+
-          '<div class="ph"><img src="images/personnages/'+c.id+'.jpg" alt="'+esc(t.name)+'"><div class="scan"></div><div class="t-ovl">'+ui.decrypt.toUpperCase()+'<b>0%</b></div></div>'+
+          '<div class="ph"><img src="images/personnages/'+c.id+'.png" alt=""'+esc(t.name)+'"><div class="scan"></div><div class="t-ovl">'+ui.decrypt.toUpperCase()+'<b>0%</b></div></div>'+
           '<div class="cap"><span>'+ui.img+'_'+String(i+1).padStart(3,"0")+'.RAW</span><span>'+esc(t.code)+'</span></div></div></div>'+
         '<div>'+
           '<div class="t-code">'+esc(t.code)+' // '+esc(t.role).toUpperCase()+'</div>'+
@@ -684,7 +686,10 @@
       '</div>'+
       '<div class="t-cmd">&gt; <b>query --subject '+String(i+1).padStart(2,"0")+' --decrypt</b> <span class="t-state">… '+ui.decrypt+'</span><span class="t-pct"></span><div class="t-progress"><i></i></div></div>';
     const img = main.querySelector(".ph img");
-    img.onerror = () => { const d = document.createElement("div"); d.className = "sil"; d.innerHTML = SIL; img.replaceWith(d); };
+    img.onerror = () => {
+      if (img.src.endsWith(".png")) { img.src = "images/personnages/" + c.id + ".jpg"; return; }
+      const d = document.createElement("div"); d.className = "sil"; d.innerHTML = SIL; img.replaceWith(d);
+    };
 
     // texte de la bio : segments normaux / caviardés
     const segs = []; t.bio.split(/(\[\[.+?\]\])/).forEach(p => { if (!p) return; const m = p.match(/^\[\[(.+)\]\]$/); segs.push(m ? {r:true, s:m[1]} : {r:false, s:p}); });
