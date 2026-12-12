@@ -75,6 +75,11 @@
   .nav-links{display:flex;gap:28px;font-family:"Share Tech Mono",monospace;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
   .nav-links a{color:var(--muted);transition:color .2s}
   .nav-links a:hover{color:var(--copper-light)}
+  .nav-right{display:flex;align-items:center;gap:28px}
+  .lang{display:flex;border:1px solid var(--line);font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.12em}
+  .lang button{background:none;border:none;color:var(--muted);padding:6px 10px;cursor:pointer;font:inherit;letter-spacing:inherit}
+  .lang button.active{background:var(--copper);color:#140d06}
+  .lang button:not(.active):hover{color:var(--copper-light)}
 
   /* ---------- BOUTONS ---------- */
   .btn{
@@ -259,11 +264,17 @@
 <nav>
   <div class="container">
     <a href="#" class="logo">PROJECT <span>ARSENAL</span></a>
-    <div class="nav-links">
-      <a href="#trailer">Trailer</a>
-      <a href="#jeu">Le jeu</a>
-      <a href="#captures">Captures</a>
-      <a href="#steam" class="steam-link">Steam</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#trailer" data-i18n="nav_trailer">Trailer</a>
+        <a href="#jeu" data-i18n="nav_game">Le jeu</a>
+        <a href="#captures" data-i18n="nav_shots">Captures</a>
+        <a href="#steam" class="steam-link">Steam</a>
+      </div>
+      <div class="lang">
+        <button type="button" data-lang="fr">FR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
     </div>
   </div>
 </nav>
@@ -271,24 +282,24 @@
 <!-- HERO -->
 <header class="hero">
   <div class="container">
-    <div class="tag"><span class="dot"></span>Early Access — Bientôt sur Steam</div>
+    <div class="tag"><span class="dot"></span><span data-i18n="tag">Early Access — Bientôt sur Steam</span></div>
     <h1>PROJECT<em>ARSENAL</em></h1>
-    <div class="subtitle">Simulateur d'armurier clandestin</div>
-    <p class="pitch">Au fond d'une cave, un atelier de fortune. Des pièces détachées, un établi usé et un Trader qui ne pose jamais de questions. À toi d'assembler l'arsenal.</p>
+    <div class="subtitle" data-i18n="subtitle">Simulateur d'armurier clandestin</div>
+    <p class="pitch" data-i18n="pitch">Au fond d'une cave, un atelier de fortune. Des pièces détachées, un établi usé et un Trader qui ne pose jamais de questions. À toi d'assembler l'arsenal.</p>
     <div class="hero-actions">
       <a class="btn btn-primary steam-link" href="#steam" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.83 2.83 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.62.55L2.4 14.66A10 10 0 1 0 12 2zm-4.3 15.17l-1.23-.5a2.13 2.13 0 1 0 1.16-2.9l1.27.53a1.57 1.57 0 1 1-1.2 2.9zm9.75-7.58a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.41 0a1.9 1.9 0 1 1 1.9 1.9 1.9 1.9 0 0 1-1.9-1.9z"/></svg>
-        Ajouter à la liste de souhaits
+        <span data-i18n="wishlist">Ajouter à la liste de souhaits</span>
       </a>
-      <a class="btn btn-ghost" href="#trailer">▶ Voir le trailer</a>
+      <a class="btn btn-ghost" href="#trailer" data-i18n="watch">▶ Voir le trailer</a>
     </div>
   </div>
-  <div class="scroll-hint">▼ DÉFILER</div>
+  <div class="scroll-hint" data-i18n="scroll">▼ DÉFILER</div>
 </header>
 
 <div class="hazard"></div>
 <div class="ticker">
-  <div class="ticker-inner">
+  <div class="ticker-inner" id="ticker">
     <span><b>///</b> ATELIER CLANDESTIN</span><span><b>///</b> 37 ARMES À ASSEMBLER</span><span><b>///</b> MARCHÉ NOIR</span><span><b>///</b> CONTRATS DU TRADER</span><span><b>///</b> BANC D'ESSAI</span><span><b>///</b> NIVEAU 50</span>
     <span><b>///</b> ATELIER CLANDESTIN</span><span><b>///</b> 37 ARMES À ASSEMBLER</span><span><b>///</b> MARCHÉ NOIR</span><span><b>///</b> CONTRATS DU TRADER</span><span><b>///</b> BANC D'ESSAI</span><span><b>///</b> NIVEAU 50</span>
   </div>
@@ -298,7 +309,7 @@
 <section id="trailer">
   <div class="container">
     <div class="section-head reveal">
-      <div class="label">// Dossier 01</div>
+      <div class="label"><span data-i18n="dossier">// Dossier</span> 01</div>
       <h2>Trailer</h2>
       <div class="bar"></div>
     </div>
@@ -313,34 +324,34 @@
 <section id="jeu">
   <div class="container">
     <div class="section-head reveal">
-      <div class="label">// Dossier 02</div>
-      <h2>L'atelier</h2>
+      <div class="label"><span data-i18n="dossier">// Dossier</span> 02</div>
+      <h2 data-i18n="h_workshop">L'atelier</h2>
       <div class="bar"></div>
     </div>
     <div class="features">
       <div class="feature frame reveal">
         <svg class="icon" viewBox="0 0 48 48"><path d="M6 30h26l4-6h6v6h-4l-2 4H18l-2 8H8l2-8H6z"/><path d="M14 30v-6h10"/></svg>
-        <div class="num">01 / ASSEMBLAGE</div>
-        <h3>Monte chaque arme</h3>
-        <p>Carcasse, canon, culasse, ressort, chargeur… Assemble 37 armes réparties en cinq familles, du pistolet au fusil de précision.</p>
+        <div class="num" data-i18n="f1_n">01 / ASSEMBLAGE</div>
+        <h3 data-i18n="f1_t">Monte chaque arme</h3>
+        <p data-i18n="f1_p">Carcasse, canon, culasse, ressort, chargeur… Assemble 37 armes réparties en cinq familles, du pistolet au fusil de précision.</p>
       </div>
       <div class="feature frame reveal">
         <svg class="icon" viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="24"/><path d="M18 14v-4h12v4M6 24h36M22 22h4v5h-4z"/></svg>
-        <div class="num">02 / MARCHÉ NOIR</div>
-        <h3>Achète, revends</h3>
-        <p>Achète tes ressources chez le Trader et revends tes créations au meilleur prix. Chaque pièce compte.</p>
+        <div class="num" data-i18n="f2_n">02 / MARCHÉ NOIR</div>
+        <h3 data-i18n="f2_t">Achète, revends</h3>
+        <p data-i18n="f2_p">Achète tes ressources chez le Trader et revends tes créations au meilleur prix. Chaque pièce compte.</p>
       </div>
       <div class="feature frame reveal">
         <svg class="icon" viewBox="0 0 48 48"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 22h14M18 28h14M18 34h8"/></svg>
-        <div class="num">03 / CONTRATS</div>
-        <h3>Remplis les commandes</h3>
-        <p>Le Trader te contacte avec des missions et des contrats. Remplis-les pour débloquer de nouvelles pièces et de nouveaux plans.</p>
+        <div class="num" data-i18n="f3_n">03 / CONTRATS</div>
+        <h3 data-i18n="f3_t">Remplis les commandes</h3>
+        <p data-i18n="f3_p">Le Trader te contacte avec des missions et des contrats. Remplis-les pour débloquer de nouvelles pièces et de nouveaux plans.</p>
       </div>
       <div class="feature frame reveal">
         <svg class="icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4"/><path d="M24 4v10M24 34v10M4 24h10M34 24h10"/></svg>
-        <div class="num">04 / BANC D'ESSAI</div>
-        <h3>Teste ton travail</h3>
-        <p>Prends l'arme que tu viens de monter et essaie-la en vue à la première personne avant de la livrer.</p>
+        <div class="num" data-i18n="f4_n">04 / BANC D'ESSAI</div>
+        <h3 data-i18n="f4_t">Teste ton travail</h3>
+        <p data-i18n="f4_p">Prends l'arme que tu viens de monter et essaie-la en vue à la première personne avant de la livrer.</p>
       </div>
     </div>
   </div>
@@ -350,8 +361,8 @@
 <section id="captures">
   <div class="container">
     <div class="section-head reveal">
-      <div class="label">// Dossier 03</div>
-      <h2>Captures</h2>
+      <div class="label"><span data-i18n="dossier">// Dossier</span> 03</div>
+      <h2 data-i18n="h_shots">Captures</h2>
       <div class="bar"></div>
     </div>
     <div class="gallery reveal" id="gallery"></div>
@@ -364,11 +375,11 @@
 <section class="cta" id="steam">
   <div class="container reveal">
     <div class="section-head" style="margin-bottom:24px"><div class="label">// Transmission</div></div>
-    <h2>L'atelier ouvre bientôt.</h2>
-    <p>Ajoute Project Arsenal à ta liste de souhaits Steam pour être prévenu dès la sortie en Early Access.</p>
+    <h2 data-i18n="cta_t">L'atelier ouvre bientôt.</h2>
+    <p data-i18n="cta_p">Ajoute Project Arsenal à ta liste de souhaits Steam pour être prévenu dès la sortie en Early Access.</p>
     <a class="btn btn-primary steam-link" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-9.96 9.1l5.36 2.22a2.83 2.83 0 0 1 1.6-.5h.16l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.13a2.84 2.84 0 0 1-5.62.55L2.4 14.66A10 10 0 1 0 12 2zm-4.3 15.17l-1.23-.5a2.13 2.13 0 1 0 1.16-2.9l1.27.53a1.57 1.57 0 1 1-1.2 2.9zm9.75-7.58a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52zm-4.41 0a1.9 1.9 0 1 1 1.9 1.9 1.9 1.9 0 0 1-1.9-1.9z"/></svg>
-      Liste de souhaits Steam
+      <span data-i18n="cta_btn">Liste de souhaits Steam</span>
     </a>
   </div>
 </section>
@@ -401,7 +412,7 @@
     video.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + CONFIG.youtubeId +
       '?rel=0&modestbranding=1" title="Trailer Project Arsenal" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
   } else {
-    video.innerHTML = '<div class="video-placeholder"><div class="play"></div><div class="mono">TRAILER — TRANSMISSION À VENIR</div></div>';
+    video.innerHTML = '<div class="video-placeholder"><div class="play"></div><div class="mono" data-i18n="trailer_soon">TRAILER — TRANSMISSION À VENIR</div></div>';
   }
 
   /* --- Galerie de captures --- */
@@ -413,8 +424,7 @@
     div.className = "shot frame";
     const img = new Image();
     img.src = "images/screenshot" + i + ".jpg";
-    img.alt = "Capture d'écran " + i + " de Project Arsenal";
-    img.loading = "lazy";
+    img.alt = "Project Arsenal — screenshot " + i;
     img.onload = () => {
       div.appendChild(img);
       div.insertAdjacentHTML("beforeend", '<span class="cap">IMG_' + n + '</span>');
@@ -424,7 +434,8 @@
     };
     img.onerror = () => {
       div.classList.add("empty");
-      div.innerHTML = '<div class="ph">CAPTURE ' + n + '<br>— CLASSIFIÉ —</div>';
+      div.innerHTML = '<div class="ph"><span data-i18n="cap">CAPTURE</span> ' + n + '<br><span data-i18n="classified">— CLASSIFIÉ —</span></div>';
+      if (window.currentLang) div.querySelectorAll("[data-i18n]").forEach(el => el.textContent = TEXTS[currentLang][el.dataset.i18n]);
     };
     gallery.appendChild(div);
   }
@@ -446,11 +457,67 @@
     if (e.key === "ArrowRight") step(1);
   });
 
+
+  /* --- Traductions FR / EN ---
+     Pour changer un texte : modifie-le ici, dans les deux langues. */
+  const TEXTS = {
+    fr: {
+      nav_trailer:"Trailer", nav_game:"Le jeu", nav_shots:"Captures",
+      tag:"Early Access — Bientôt sur Steam",
+      subtitle:"Simulateur d'armurier clandestin",
+      pitch:"Au fond d'une cave, un atelier de fortune. Des pièces détachées, un établi usé et un Trader qui ne pose jamais de questions. À toi d'assembler l'arsenal.",
+      wishlist:"Ajouter à la liste de souhaits", watch:"▶ Voir le trailer", scroll:"▼ DÉFILER",
+      dossier:"// Dossier", h_workshop:"L'atelier", h_shots:"Captures",
+      f1_n:"01 / ASSEMBLAGE", f1_t:"Monte chaque arme", f1_p:"Carcasse, canon, culasse, ressort, chargeur… Assemble 37 armes réparties en cinq familles, du pistolet au fusil de précision.",
+      f2_n:"02 / MARCHÉ NOIR", f2_t:"Achète, revends", f2_p:"Achète tes ressources chez le Trader et revends tes créations au meilleur prix. Chaque pièce compte.",
+      f3_n:"03 / CONTRATS", f3_t:"Remplis les commandes", f3_p:"Le Trader te contacte avec des missions et des contrats. Remplis-les pour débloquer de nouvelles pièces et de nouveaux plans.",
+      f4_n:"04 / BANC D'ESSAI", f4_t:"Teste ton travail", f4_p:"Prends l'arme que tu viens de monter et essaie-la en vue à la première personne avant de la livrer.",
+      cta_t:"L'atelier ouvre bientôt.", cta_p:"Ajoute Project Arsenal à ta liste de souhaits Steam pour être prévenu dès la sortie en Early Access.", cta_btn:"Liste de souhaits Steam",
+      trailer_soon:"TRAILER — TRANSMISSION À VENIR", cap:"CAPTURE", classified:"— CLASSIFIÉ —",
+      ticker:["ATELIER CLANDESTIN","37 ARMES À ASSEMBLER","MARCHÉ NOIR","CONTRATS DU TRADER","BANC D'ESSAI","NIVEAU 50"],
+      title:"Project Arsenal — Simulateur d'armurier"
+    },
+    en: {
+      nav_trailer:"Trailer", nav_game:"The game", nav_shots:"Screenshots",
+      tag:"Early Access — Coming soon to Steam",
+      subtitle:"Underground gunsmith simulator",
+      pitch:"Deep in a cellar, a makeshift workshop. Spare parts, a worn-out workbench and a Trader who never asks questions. Your job: build the arsenal.",
+      wishlist:"Add to your Steam wishlist", watch:"▶ Watch the trailer", scroll:"▼ SCROLL",
+      dossier:"// File", h_workshop:"The workshop", h_shots:"Screenshots",
+      f1_n:"01 / ASSEMBLY", f1_t:"Build every weapon", f1_p:"Receiver, barrel, bolt, spring, magazine… Assemble 37 weapons across five families, from handguns to sniper rifles.",
+      f2_n:"02 / BLACK MARKET", f2_t:"Buy low, sell high", f2_p:"Buy your materials from the Trader and sell your creations for the best price. Every part counts.",
+      f3_n:"03 / CONTRACTS", f3_t:"Fill the orders", f3_p:"The Trader reaches out with jobs and contracts. Complete them to unlock new parts and new blueprints.",
+      f4_n:"04 / TEST RANGE", f4_t:"Test your work", f4_p:"Pick up the weapon you just built and try it out in first person before you deliver it.",
+      cta_t:"The workshop opens soon.", cta_p:"Wishlist Project Arsenal on Steam to get notified the moment it launches in Early Access.", cta_btn:"Wishlist on Steam",
+      trailer_soon:"TRAILER — INCOMING TRANSMISSION", cap:"SCREENSHOT", classified:"— CLASSIFIED —",
+      ticker:["UNDERGROUND WORKSHOP","37 WEAPONS TO BUILD","BLACK MARKET","TRADER CONTRACTS","TEST RANGE","LEVEL 50"],
+      title:"Project Arsenal — Gunsmith Simulator"
+    }
+  };
+  function setLang(lang){
+    const t = TEXTS[lang];
+    window.currentLang = lang;
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n; if (t[k] !== undefined) el.textContent = t[k];
+    });
+    const items = t.ticker.map(x => '<span><b>///</b> ' + x + '</span>').join("");
+    document.getElementById("ticker").innerHTML = items + items;
+    document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    try { localStorage.setItem("lang", lang); } catch(e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  let startLang = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
+  try { const saved = localStorage.getItem("lang"); if (saved === "fr" || saved === "en") startLang = saved; } catch(e) {}
+
   /* --- Apparition au défilement --- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
   }, { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  setLang(startLang);
 </script>
 </body>
 </html>
