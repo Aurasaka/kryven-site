@@ -311,8 +311,9 @@
   .spot{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;margin-top:80px}
   .spot .media{position:relative;padding:8px;background:#0b0c09}
   .spot video{display:block;width:100%;height:auto;aspect-ratio:692/388;object-fit:cover;background:#000}
-  .spot .media .tagline{position:absolute;top:18px;left:20px;z-index:3;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.2em;color:#9fd7a8;background:rgba(0,0,0,.65);padding:4px 10px}
-  .spot .media .tagline::before{content:"●";color:#5fc879;margin-right:8px;animation:blink 1.4s infinite}
+  .spot-label{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .spot .tagline{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.2em;color:#9fd7a8;border:1px solid rgba(95,200,121,.35);background:rgba(95,200,121,.06);padding:3px 10px}
+  .spot .tagline::before{content:"●";color:#5fc879;margin-right:8px;animation:blink 1.4s infinite}
   .spot h3{font-family:"Black Ops One",cursive;font-weight:400;font-size:clamp(30px,3.6vw,44px);color:#e2e2e2;line-height:1;margin:10px 0 18px}
   .spot p{color:var(--muted);font-size:18px;margin-bottom:14px}
   .spot ul{list-style:none;margin-top:18px;font-family:"Share Tech Mono",monospace;font-size:14px;letter-spacing:.06em;color:var(--text)}
@@ -533,11 +534,10 @@
 
     <div class="spot">
       <div class="media frame reveal">
-        <span class="tagline">NODE//7</span>
         <video src="images/marche-noir.mp4" poster="images/marche-noir.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Marché noir NODE//7"></video>
       </div>
       <div class="reveal">
-        <div class="section-head" style="margin-bottom:0"><div class="label" data-i18n="spot_label">// Marché noir</div></div>
+        <div class="section-head" style="margin-bottom:0"><div class="label spot-label"><span data-i18n="spot_label">// Marché noir</span><span class="tagline">NODE//7</span></div></div>
         <h3 data-i18n="spot_t">Le réseau NODE//7</h3>
         <p data-i18n="spot_p">Allume l'ordinateur de l'atelier et connecte-toi au marché noir. Pièces, armes, commandes : tout se négocie en ligne, loin des regards.</p>
         <ul>
