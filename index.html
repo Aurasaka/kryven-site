@@ -82,6 +82,11 @@
   .nav-links a{color:var(--muted);transition:color .2s}
   .nav-links a:hover{color:var(--brass-light)}
   .nav-right{display:flex;align-items:center;gap:28px}
+  .brand{display:flex;align-items:center;gap:18px}
+  .studio-mark{display:flex;align-items:center;padding-right:18px;border-right:1px solid var(--line);height:36px}
+  .studio-mark img{height:36px;width:auto;opacity:.85;transition:opacity .2s,transform .2s}
+  .studio-mark:hover img{opacity:1;transform:scale(1.06)}
+  nav .logo::before{display:none}
   .lang{display:flex;border:1px solid var(--line);font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.12em}
   .lang button{background:none;border:none;color:var(--muted);padding:6px 10px;cursor:pointer;font:inherit;letter-spacing:inherit}
   .lang button.active{background:var(--copper);color:#15170f}
@@ -378,6 +383,7 @@
     section{padding:80px 0}
   }
   @media (max-width:520px){
+    .brand{gap:12px} .studio-mark{padding-right:12px} nav .logo{font-size:17px}
     .gallery{grid-template-columns:1fr}
     .btn{width:100%;justify-content:center}
   }
@@ -405,7 +411,10 @@
 <!-- NAVIGATION -->
 <nav>
   <div class="container">
-    <a href="#" class="logo">PROJECT <span>ARSENAL</span></a>
+    <div class="brand">
+      <a href="#" class="studio-mark" aria-label="Kryven Studios"><img src="images/kryven-icon.png" alt="Kryven Studios" width="29" height="36"></a>
+      <a href="#" class="logo">PROJECT <span>ARSENAL</span></a>
+    </div>
     <div class="nav-right">
       <div class="nav-links">
         <a href="#trailer" data-i18n="nav_trailer">Trailer</a>
