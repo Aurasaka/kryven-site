@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project Arsenal — Simulateur d'armurier</title>
 <meta name="description" content="Project Arsenal : un simulateur d'armurier clandestin. Assemblez, testez et revendez des armes depuis votre atelier caché au fond d'une cave.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -336,9 +338,34 @@
   .cta p{color:var(--muted);font-size:20px;margin:18px auto 40px;max-width:560px}
 
   /* ---------- PIED DE PAGE ---------- */
-  footer{border-top:1px solid var(--line);padding:36px 0;background:#090a08}
-  footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-  footer .mono{font-size:13px;color:#5c5b53}
+  footer{border-top:1px solid var(--line);background:#080907;position:relative}
+  footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(169,172,134,.45),transparent)}
+  .f-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;align-items:center;padding:56px 0 44px}
+  .f-game .logo{font-size:24px}
+  .f-game p{color:#6b6a62;font-size:15px;margin-top:10px;max-width:300px}
+  .f-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .f-nav a{color:#7d7c72;transition:color .2s}
+  .f-nav a:hover{color:var(--brass-light)}
+  .f-studio{justify-self:end;text-align:center}
+  .f-studio .by{display:block;font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.3em;color:#5f5e56;text-transform:uppercase;margin-bottom:12px}
+  .f-studio img{width:210px;height:auto;display:block;opacity:.8;filter:drop-shadow(0 4px 14px rgba(0,0,0,.8));transition:opacity .3s,transform .3s}
+  .f-studio a:hover img{opacity:1;transform:translateY(-2px)}
+  .f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #1a1b15;padding:20px 0 26px;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.08em;color:#4f4e48}
+  @media (max-width:820px){
+    .f-top{grid-template-columns:1fr;text-align:center;gap:34px}
+    .f-game p{margin:10px auto 0}
+    .f-nav{justify-content:center;grid-template-columns:repeat(2,auto)}
+    .f-studio{justify-self:center}
+    .f-bottom{justify-content:center;text-align:center}
+  }
+
+  /* ---------- INTRO STUDIO ---------- */
+  #intro{position:fixed;inset:0;z-index:300;background:#050504;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;cursor:pointer;transition:opacity .7s ease}
+  #intro img{width:min(440px,72vw);height:auto;opacity:0;transform:scale(.96);filter:drop-shadow(0 0 40px rgba(255,255,255,.06));animation:introLogo 2.4s ease forwards}
+  #intro .skip{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.3em;color:#4a4a44;text-transform:uppercase;opacity:0;animation:introSkip .6s .8s forwards}
+  #intro.out{opacity:0;pointer-events:none}
+  @keyframes introLogo{0%{opacity:0;transform:scale(.96)}30%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.02)}}
+  @keyframes introSkip{to{opacity:1}}
 
   /* ---------- APPARITION AU DÉFILEMENT ---------- */
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
@@ -357,6 +384,23 @@
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><img src="images/kryven-studios.png" alt="Kryven Studios"><span class="skip" id="intro-skip">Cliquer pour passer</span></div>
+<script>
+  /* Intro du studio : une seule fois par visite, passable d'un clic */
+  (function(){
+    var el = document.getElementById("intro"), seen = false;
+    try { seen = sessionStorage.getItem("introSeen") === "1"; sessionStorage.setItem("introSeen","1"); } catch(e) {}
+    if (seen) { el.remove(); return; }
+    try { if (!(navigator.language||"").toLowerCase().startsWith("fr")) document.getElementById("intro-skip").textContent = "Click to skip"; } catch(e) {}
+    document.documentElement.style.overflow = "hidden";
+    var done = false;
+    function hide(){ if (done) return; done = true; el.classList.add("out"); document.documentElement.style.overflow = ""; setTimeout(function(){ el.remove(); }, 750); }
+    el.addEventListener("click", hide);
+    document.addEventListener("keydown", hide, { once:true });
+    el.querySelector("img").addEventListener("error", hide);
+    setTimeout(hide, 2600);
+  })();
+</script>
 
 <!-- NAVIGATION -->
 <nav>
@@ -513,9 +557,26 @@
 </section>
 
 <footer>
-  <div class="container">
-    <a href="#" class="logo">PROJECT <span>ARSENAL</span></a>
-    <div class="mono">© 2026 PROJECT ARSENAL — KRYVEN STUDIO</div>
+  <div class="container f-top">
+    <div class="f-game">
+      <a href="#" class="logo">PROJECT <span>ARSENAL</span></a>
+      <p data-i18n="f_tag">Simulateur d'armurier clandestin. Bientôt en Early Access sur Steam.</p>
+    </div>
+    <div class="f-nav" role="navigation">
+      <a href="#trailer" data-i18n="nav_trailer">Trailer</a>
+      <a href="#jeu" data-i18n="nav_game">Le jeu</a>
+      <a href="#personnages" data-i18n="nav_chars">Personnages</a>
+      <a href="#captures" data-i18n="nav_shots">Captures</a>
+      <a href="#steam" class="steam-link">Steam</a>
+    </div>
+    <div class="f-studio">
+      <span class="by" data-i18n="dev_by">Développé par</span>
+      <a href="#" aria-label="Kryven Studios"><img src="images/kryven-studios.png" alt="Kryven Studios" width="210" height="135" loading="lazy"></a>
+    </div>
+  </div>
+  <div class="container f-bottom">
+    <span>© 2026 Kryven Studios. <span data-i18n="rights">Tous droits réservés.</span></span>
+    <span data-i18n="valve">Steam et le logo Steam sont des marques de Valve Corporation.</span>
   </div>
 </footer>
 
@@ -763,7 +824,8 @@
       cta_t:"L'atelier ouvre bientôt.", cta_p:"Ajoute Project Arsenal à ta liste de souhaits Steam pour être prévenu dès la sortie en Early Access.", cta_btn:"Liste de souhaits Steam",
       trailer_soon:"TRAILER — TRANSMISSION À VENIR", cap:"CAPTURE", classified:"— CLASSIFIÉ —",
       ticker:["ATELIER CLANDESTIN","37 ARMES À ASSEMBLER","MARCHÉ NOIR","CONTRATS DU TRADER","BANC D'ESSAI","NIVEAU 50"],
-      title:"Project Arsenal — Simulateur d'armurier"
+      title:"Project Arsenal — Simulateur d'armurier",
+      f_tag:"Simulateur d'armurier clandestin. Bientôt en Early Access sur Steam.", dev_by:"Développé par", rights:"Tous droits réservés.", valve:"Steam et le logo Steam sont des marques de Valve Corporation."
     },
     en: {
       nav_trailer:"Trailer", nav_game:"The game", nav_chars:"Characters", nav_shots:"Screenshots", h_chars:"Characters", t_db:"SUBJECT DATABASE", t_live:"ENCRYPTED LINK",
@@ -779,7 +841,8 @@
       cta_t:"The workshop opens soon.", cta_p:"Wishlist Project Arsenal on Steam to get notified the moment it launches in Early Access.", cta_btn:"Wishlist on Steam",
       trailer_soon:"TRAILER — INCOMING TRANSMISSION", cap:"SCREENSHOT", classified:"— CLASSIFIED —",
       ticker:["UNDERGROUND WORKSHOP","37 WEAPONS TO BUILD","BLACK MARKET","TRADER CONTRACTS","TEST RANGE","LEVEL 50"],
-      title:"Project Arsenal — Gunsmith Simulator"
+      title:"Project Arsenal — Gunsmith Simulator",
+      f_tag:"Underground gunsmith simulator. Coming soon to Steam Early Access.", dev_by:"Developed by", rights:"All rights reserved.", valve:"Steam and the Steam logo are trademarks of Valve Corporation."
     }
   };
   function setLang(lang){
